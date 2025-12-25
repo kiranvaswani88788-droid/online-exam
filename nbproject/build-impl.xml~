@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="OnlineExamination-impl" default="default" basedir=".." xmlns:webproject1="http://www.netbeans.org/ns/web-project/1" xmlns:webproject2="http://www.netbeans.org/ns/web-project/2" xmlns:webproject3="http://www.netbeans.org/ns/web-project/3">
+    <target name="default">
+        <echo message="Building web application"/>
+    </target>
+    <target name="compile">
+        <mkdir dir="${build.classes.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" classpath="${javac.classpath}"/>
+    </target>
+    <target name="compile-jsps">
+        <echo message="JSPs will be compiled at runtime"/>
+    </target>
+    <target name="dist" depends="compile">
+        <mkdir dir="${dist.dir}"/>
+        <war destfile="${dist.war}" webxml="${web.docbase.dir}/WEB-INF/web.xml">
+            <fileset dir="${web.docbase.dir}"/>
+            <classes dir="${build.classes.dir}"/>
+        </war>
+    </target>
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+</project>
